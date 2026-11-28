@@ -178,7 +178,11 @@ func trimHistory(caches, idle []*prefixCache, preferred map[*trieNode]int, memor
 		// Return the evicted buffers from MLX's allocator pool to the OS.
 		mlx.ClearCache()
 	}
-	slog.Log(context.Background(), logutil.LevelTrace, "MLX cache memory", "available", memory.AvailableRAM, "compression_growth", memory.ReclaimBytes, "compression_reclaimed", reclaimed, "reusable", pool, "reserve", reserve+copyBytes, "target", target, "active_before", active, "active_after", mlx.ActiveMemory())
+	var margin int64
+	if memory.FreeMemoryAboveTarget != nil {
+		margin = *memory.FreeMemoryAboveTarget
+	}
+	slog.Log(context.Background(), logutil.LevelTrace, "MLX cache memory", "shortfall", shortfall, "free_above_target", margin, "available", memory.AvailableRAM, "compression_growth", memory.ReclaimBytes, "compression_reclaimed", reclaimed, "reusable", pool, "reserve", reserve+copyBytes, "target", target, "active_before", active, "active_after", mlx.ActiveMemory())
 }
 
 // Allow one idle row to restore history or copy shared buffers on admission.
