@@ -19,6 +19,7 @@ cat >"$plist" <<PLIST
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
   <key>ProcessType</key><string>Interactive</string>
+  <key>EnvironmentVariables</key><dict><key>OLLAMA_KEEP_ALIVE</key><string>2h</string></dict>
   <key>StandardOutPath</key><string>$HOME/.ollama/logs/serving.log</string>
   <key>StandardErrorPath</key><string>$HOME/.ollama/logs/serving.log</string>
 </dict>
